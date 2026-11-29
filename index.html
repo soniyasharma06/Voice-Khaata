@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>VoiceKhata — Bolo, Likho Mat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css?v=6">
+  <link rel="stylesheet" href="styles/dashboard.css?v=6">
+  <link rel="stylesheet" href="styles/modals.css?v=6">
+  <link rel="stylesheet" href="styles/responsive.css?v=6">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">
+      <span class="brand-mark">व</span>
+      <span><b>VoiceKhata</b><small>Bolo, likho mat.</small></span>
+    </a>
+    <div class="shop-switch">
+      <span class="shop-avatar">RK</span>
+      <span><b>Raju Kirana Store</b><small>Jaipur, Rajasthan</small></span>
+      <span class="dots">⌄</span>
+    </div>
+    <nav class="side-nav">
+      <span class="nav-label">YOUR SHOP</span>
+      <a class="nav-item active" href="#dashboard"><span>▦</span>Overview</a>
+      <a class="nav-item" href="#customers"><span>♙</span>Customers <i id="customer-count">0</i></a>
+      <a class="nav-item" href="#reports"><span>▥</span>Monthly report</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="trust-note">
+        <span>🔒</span>
+        <p><b>Your data stays yours.</b><br>Everything is saved on this device.</p>
+      </div>
+      <button class="profile" type="button">
+        <span class="profile-avatar">R</span>
+        <span><b>Raju Kumar</b><small>Shop owner</small></span>
+        <span class="dots">···</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div class="mobile-brand">
+        <span class="brand-mark">व</span>
+        <b>VoiceKhata</b>
+      </div>
+      <div class="page-title">
+        <span class="eyebrow" id="today-date-label">TODAY</span>
+        <h1>Ram Ram, Raju ji <span>☀️</span></h1>
+        <p>Your shop’s khata, at a glance.</p>
+      </div>
+      <div class="top-actions">
+        <label class="language-control" title="App language">
+          🌐
+          <select id="ui-language" aria-label="App language">
+            <option value="hi">हिन्दी</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <button class="ai-chip" id="ai-settings-btn" type="button" aria-label="AI settings">
+          ✨ <span id="ai-chip-label">AI</span>
+        </button>
+        <button class="icon-btn" id="notifications-btn" type="button" aria-label="Notifications">
+          ♧<span class="notification-dot" id="notification-dot"></span>
+        </button>
+        <button class="date-chip" id="today-summary-btn" type="button">
+          ◷ <span>Today</span> <b>⌄</b>
+        </button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="primary-column">
+        <div class="voice-card">
+          <div class="voice-card-copy">
+            <span class="live-label"><i></i> YOUR VOICE KHATA</span>
+            <h2>Your shop.<br><em>Your way.</em></h2>
+            <p>Say it naturally in Hindi or Hinglish.<br>We’ll take care of the hisaab.</p>
+          </div>
+          <div class="voice-action">
+            <button class="mic-button" id="mic-button" type="button" aria-label="Start voice recording">
+              <span class="mic-icon">🎙</span>
+              <span class="mic-halo"></span>
+            </button>
+            <span id="mic-label">Tap to speak</span>
+          </div>
+          <div class="voice-wave">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="example-pill">
+            Try <b>“Sharma ji ke 450 likh do”</b>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card outstanding">
+            <div class="stat-top"><span>BAAKI UDHAAR</span><span class="stat-icon">◉</span></div>
+            <strong id="total-outstanding">₹0</strong>
+            <small><span class="trend">↗</span> <span id="active-count">0</span> customers have pending balance</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>AAJ KA UDHAAR</span><span class="stat-icon credit-icon">↗</span></div>
+            <strong id="today-credit">₹0</strong>
+            <small>Credit given today</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>AAJ KI VASOOLI</span><span class="stat-icon payment-icon">↙</span></div>
+            <strong id="today-payments">₹0</strong>
+            <small>Payments received today</small>
+          </article>
+        </div>
+
+        <section class="panel transactions-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">THE LATEST HISAAB</span>
+              <h2>Recent transactions</h2>
+            </div>
+            <button class="text-link" id="view-all-transactions" type="button">View all <span>→</span></button>
+          </div>
+          <div id="recent-transactions" class="transaction-list"></div>
+        </section>
+      </div>
+
+      <div class="secondary-column">
+        <section class="panel customers-panel" id="customers">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">YOUR PEOPLE</span>
+              <h2>Customers <span class="count-badge" id="customer-badge">0</span></h2>
+            </div>
+            <button class="add-button" id="add-customer" type="button"><span>＋</span> Add</button>
+          </div>
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="customer-search" placeholder="Find a customer..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </div>
+          <div id="customer-list" class="customer-list"></div>
+          <button class="all-customers" id="all-customers" type="button">See all customers <span>→</span></button>
+        </section>
+
+        <section class="reminder-card">
+          <div class="reminder-illustration">✉</div>
+          <div>
+            <b>A little nudge goes a long way.</b>
+            <p>Send a kind payment reminder on WhatsApp.</p>
+            <button id="remind-customer" type="button">Send a reminder <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="monthly-card" id="reports">
+          <div class="monthly-heading">
+            <div>
+              <span class="eyebrow">YOUR MONTH AT A GLANCE</span>
+              <h2 id="monthly-heading-title">This Month</h2>
+            </div>
+            <span class="calendar-icon">▦</span>
+          </div>
+          <div class="month-total-label">TOTAL UDHAAR PENDING</div>
+          <div class="month-total" id="monthly-outstanding">₹0</div>
+          <div class="top-customer-title">TOP BAAKI THIS MONTH <span>↗</span></div>
+          <div id="top-customers" class="top-customers"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Made for the people who keep India moving. <b>♥</b></span>
+      <span><i></i> Saved on this device</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </section>
+</div>
+
+<script defer src="src/config/constants.js?v=6"></script>
+<script defer src="src/state/store.js?v=6"></script>
+<script defer src="src/utils/format.js?v=6"></script>
+<script defer src="src/utils/hindi.js?v=6"></script>
+<script defer src="src/i18n/translations.js?v=6"></script>
+<script defer src="src/parser/commandParser.js?v=6"></script>
+<script defer src="src/voice/speech.js?v=6"></script>
+<script defer src="src/services/ai.js?v=6"></script>
+<script defer src="src/ui/render.js?v=6"></script>
+<script defer src="src/ui/modals.js?v=6"></script>
+<script defer src="src/main.js?v=6"></script>
+</body>
+</html>
