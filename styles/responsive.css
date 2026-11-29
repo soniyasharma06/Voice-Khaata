@@ -1,0 +1,197 @@
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 228px;
+  }
+  .main {
+    margin-left: 228px;
+    padding: 28px 24px;
+  }
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+  }
+  .voice-card-copy {
+    max-width: calc(100% - 140px);
+  }
+  .voice-action {
+    margin-right: 4px;
+  }
+  .stats-grid {
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 15px 13px;
+  }
+  .stat-card strong {
+    font-size: 24px;
+  }
+  .stat-card small {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 780px) {
+  .sidebar {
+    display: none;
+  }
+  .main {
+    margin: 0;
+    padding: 18px 16px 80px;
+  }
+  .topbar {
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 800 17px Manrope, sans-serif;
+    letter-spacing: -.3px;
+  }
+  .mobile-brand .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 20px;
+  }
+  .page-title {
+    display: none;
+  }
+  .top-actions {
+    gap: 8px;
+  }
+  .icon-btn,
+  .date-chip,
+  .ai-chip,
+  .language-control {
+    height: 40px;
+  }
+  .ai-chip {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .language-control {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .language-control select {
+    max-width: 96px;
+    font-size: 13px;
+  }
+  .date-chip {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .primary-column,
+  .secondary-column {
+    gap: 14px;
+  }
+  .voice-card {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px 34px;
+    gap: 16px;
+  }
+  .voice-card-copy {
+    max-width: 100%;
+  }
+  .voice-card h2 {
+    font-size: 30px;
+    margin-top: 10px;
+  }
+  .voice-action {
+    align-self: center;
+    margin-right: 0;
+  }
+  .mic-button {
+    width: 84px;
+    height: 84px;
+  }
+  .mic-icon {
+    font-size: 28px;
+  }
+  .example-pill {
+    position: static;
+    align-self: center;
+    text-align: center;
+    font-size: 13px;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 14px;
+  }
+  .stat-top {
+    font-size: 12px;
+  }
+  .stat-card strong {
+    font-size: 25px;
+    margin: 8px 0 4px;
+  }
+  .stat-card small {
+    font-size: 13px;
+  }
+  .panel {
+    padding: 16px 15px 10px;
+  }
+  .panel-heading h2 {
+    font-size: 19px;
+  }
+  .transaction-row {
+    gap: 10px;
+  }
+  .transaction-info b,
+  .customer-info b,
+  .txn-amount b,
+  .balance b {
+    font-size: 15px;
+  }
+  .footer {
+    font-size: 13px;
+    margin: 20px 2px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .monthly-card {
+    padding: 16px;
+  }
+  .customer-list {
+    max-height: none;
+  }
+  .secondary-column .customers-panel {
+    order: 0;
+  }
+  .secondary-column .monthly-card {
+    order: 1;
+  }
+  .secondary-column .reminder-card {
+    order: 2;
+  }
+}
+
+@media (max-width: 380px) {
+  .main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .voice-card {
+    padding: 18px 14px 32px;
+  }
+  .voice-card h2 {
+    font-size: 26px;
+  }
+  .date-chip {
+    padding: 0 8px;
+  }
+  .top-actions {
+    gap: 6px;
+  }
+}
