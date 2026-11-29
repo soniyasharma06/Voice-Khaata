@@ -25,6 +25,16 @@ A mobile-first, voice-assisted browser khata prototype for small shopkeepers, wi
 
 ## Run it
 
+### Option 1: Docker (recommended)
+
+```bash
+docker compose up --build
+```
+
+Then open `http://localhost:3000`. No `.env` file or secret API keys are required to start or use VoiceKhata (the optional Gemini AI assistant uses offline fallback until you add a key in **`✨ AI`** settings).
+
+### Option 2: Direct / local server
+
 Open `index.html` in a browser. The typed Hindi/Hinglish command fallback and local data work without a server. For browser speech recognition, serve the folder from `localhost` (speech recognition support and microphone permissions vary by browser).
 
 ## Voice conversational flow

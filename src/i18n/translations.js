@@ -141,7 +141,8 @@
       'Understanding your message…': 'आपकी बात समझ रहा हूँ…',
       'Tap to send': 'भेजने के लिए दबाएँ',
       'Voice message': 'आवाज़ संदेश',
-      'AI key invalid — using offline mode.': 'AI कुंजी गलत है — ऑफ़लाइन मोड का उपयोग हो रहा है।'
+      'AI key invalid — using offline mode.': 'AI कुंजी गलत है — ऑफ़लाइन मोड का उपयोग हो रहा है।',
+      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API कुंजी सेट नहीं है — ऑफ़लाइन मोड चालू है। AI चैट के लिए नीचे कुंजी डालें।'
     },
     hinglish: {
       'Last khata': 'Aakhri hisaab',
@@ -284,7 +285,8 @@
       'Understanding your message…': 'Aapki baat samajh raha hoon…',
       'Tap to send': 'Bhejne ke liye dabayein',
       'Voice message': 'Awaaz sandesh',
-      'AI key invalid — using offline mode.': 'AI key galat hai — offline mode chal raha hai.'
+      'AI key invalid — using offline mode.': 'AI key galat hai — offline mode chal raha hai.',
+      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API key set nahi hai — offline mode chalu hai. AI chat ke liye neeche key daalein.'
     }
   };
 

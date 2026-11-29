@@ -288,6 +288,11 @@
     VK.modal(`
       <span class="eyebrow">AI ASSISTANT</span>
       <h2 id="modal-title">Connect fast AI</h2>
+      ${
+        !savedKey
+          ? '<div class="heard-label">API key not set — offline mode is active. Add a key below to enable AI chat.</div>'
+          : ''
+      }
       <p class="sub">Ask anything naturally in Hindi, Hinglish, or English. Saved only on this device.</p>
       <form id="ai-settings-form">
         <div class="form-row">
