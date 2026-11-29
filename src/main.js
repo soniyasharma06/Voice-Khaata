@@ -219,6 +219,7 @@
 
   // --- Event Listeners & Initialization ---
   VK.$('#mic-button').onclick = () => VK.startVoice(false);
+  VK.$('#add-transaction')?.addEventListener('click', () => VK.commandModal());
   VK.$('#add-customer').onclick = VK.showAddCustomer;
   VK.$('#customer-search').oninput = (e) => VK.renderCustomers(e.target.value);
   VK.$('#all-customers').onclick = () => {

@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/base.css?v=6">
-  <link rel="stylesheet" href="styles/dashboard.css?v=6">
-  <link rel="stylesheet" href="styles/modals.css?v=6">
-  <link rel="stylesheet" href="styles/responsive.css?v=6">
+  <link rel="stylesheet" href="styles/base.css?v=7">
+  <link rel="stylesheet" href="styles/dashboard.css?v=7">
+  <link rel="stylesheet" href="styles/modals.css?v=7">
+  <link rel="stylesheet" href="styles/responsive.css?v=7">
 </head>
 <body>
 <div class="app-shell">
@@ -125,7 +125,10 @@
               <span class="eyebrow">THE LATEST HISAAB</span>
               <h2>Recent transactions</h2>
             </div>
-            <button class="text-link" id="view-all-transactions" type="button">View all <span>→</span></button>
+            <div class="panel-actions">
+              <button class="add-button" id="add-transaction" type="button"><span>＋</span> Add Transaction</button>
+              <button class="text-link" id="view-all-transactions" type="button">View all <span>→</span></button>
+            </div>
           </div>
           <div id="recent-transactions" class="transaction-list"></div>
         </section>
@@ -190,16 +193,16 @@
   </section>
 </div>
 
-<script defer src="src/config/constants.js?v=6"></script>
-<script defer src="src/state/store.js?v=6"></script>
-<script defer src="src/utils/format.js?v=6"></script>
-<script defer src="src/utils/hindi.js?v=6"></script>
-<script defer src="src/i18n/translations.js?v=6"></script>
-<script defer src="src/parser/commandParser.js?v=6"></script>
-<script defer src="src/voice/speech.js?v=6"></script>
-<script defer src="src/services/ai.js?v=6"></script>
-<script defer src="src/ui/render.js?v=6"></script>
-<script defer src="src/ui/modals.js?v=6"></script>
-<script defer src="src/main.js?v=6"></script>
+<script defer src="src/config/constants.js?v=7"></script>
+<script defer src="src/state/store.js?v=7"></script>
+<script defer src="src/utils/format.js?v=7"></script>
+<script defer src="src/utils/hindi.js?v=7"></script>
+<script defer src="src/i18n/translations.js?v=7"></script>
+<script defer src="src/parser/commandParser.js?v=7"></script>
+<script defer src="src/voice/speech.js?v=7"></script>
+<script defer src="src/services/ai.js?v=7"></script>
+<script defer src="src/ui/render.js?v=7"></script>
+<script defer src="src/ui/modals.js?v=7"></script>
+<script defer src="src/main.js?v=7"></script>
 </body>
 </html>
