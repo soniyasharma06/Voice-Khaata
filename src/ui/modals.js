@@ -31,6 +31,83 @@
     VK.showToast(msg, true);
   };
 
+  VK.editTransaction = (id, { returnCustomerId = null } = {}) => {
+    const tx = VK.app.state.transactions.find((x) => x.id === id);
+    if (!tx) return;
+
+    VK.modal(`
+      <span class="eyebrow">EDIT HISAAB</span>
+      <h2 id="modal-title">Edit transaction</h2>
+      <p class="sub">Update customer, type, or amount for this entry.</p>
+      <form id="edit-tx-form">
+        <div class="form-row">
+          <label for="edit-tx-customer">Customer</label>
+          <select id="edit-tx-customer" required>
+            ${VK.app.state.customers
+              .map(
+                (c) =>
+                  `<option value="${c.id}" ${c.id === tx.customerId ? 'selected' : ''}>${VK.esc(c.name)}</option>`
+              )
+              .join('')}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="edit-tx-type">Transaction type</label>
+          <select id="edit-tx-type" required>
+            <option value="credit" ${tx.type === 'credit' ? 'selected' : ''}>Udhaar (Credit)</option>
+            <option value="payment" ${tx.type === 'payment' ? 'selected' : ''}>Payment (Received)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="edit-tx-amount">Amount (₹)</label>
+          <input id="edit-tx-amount" inputmode="numeric" value="${tx.amount}" placeholder="Enter amount" required>
+        </div>
+        <button class="primary-btn" type="submit">Save changes</button>
+        <button class="secondary-btn" id="edit-tx-cancel" type="button">Cancel</button>
+      </form>
+    `);
+
+    VK.$('#edit-tx-cancel').onclick = () => {
+      if (returnCustomerId) {
+        VK.openAccount(returnCustomerId);
+      } else {
+        VK.closeModal();
+      }
+    };
+
+    VK.$('#edit-tx-form').onsubmit = (e) => {
+      e.preventDefault();
+      const customerId = VK.$('#edit-tx-customer')?.value;
+      const type = VK.$('#edit-tx-type')?.value === 'payment' ? 'payment' : 'credit';
+      const rawAmt = Number(VK.$('#edit-tx-amount')?.value);
+      const amt = Math.round(rawAmt);
+
+      if (!customerId || !VK.customer(customerId)) {
+        VK.showToast('Choose a customer first.');
+        return;
+      }
+      if (!Number.isFinite(rawAmt) || amt < 1) {
+        VK.showToast('Please enter a valid amount.');
+        return;
+      }
+
+      tx.customerId = customerId;
+      tx.type = type;
+      tx.amount = amt;
+      if (!tx.note || tx.note === 'Udhaar likha' || tx.note === 'Payment mila') {
+        tx.note = type === 'credit' ? 'Udhaar likha' : 'Payment mila';
+      }
+
+      VK.render();
+      if (returnCustomerId) {
+        VK.openAccount(returnCustomerId);
+      } else {
+        VK.closeModal();
+      }
+      VK.showToast('Transaction updated.');
+    };
+  };
+
   VK.openAccount = (id) => {
     const c = VK.customer(id);
     if (!c) return;
@@ -62,7 +139,10 @@
                       <b data-no-i18n="1">${tx.type === 'credit' ? '+' : '−'}${VK.money(tx.amount)}</b>
                       <small data-no-i18n="1">${VK.esc(tx.note || '')}</small>
                     </div>
-                    <button class="undo-btn" type="button" data-undo="${tx.id}">Undo</button>
+                    <div class="txn-actions">
+                      <button class="edit-btn" type="button" data-edit="${tx.id}">Edit</button>
+                      <button class="undo-btn" type="button" data-undo="${tx.id}">Undo</button>
+                    </div>
                   </div>`
                 )
                 .join('')
@@ -72,6 +152,11 @@
       <button class="secondary-btn" id="account-remind" type="button">Send WhatsApp reminder</button>
     `);
 
+    VK.$('#modal-content')
+      .querySelectorAll('[data-edit]')
+      .forEach((b) => {
+        b.onclick = () => VK.editTransaction(b.dataset.edit, { returnCustomerId: id });
+      });
     VK.$('#modal-content')
       .querySelectorAll('[data-undo]')
       .forEach((b) => {

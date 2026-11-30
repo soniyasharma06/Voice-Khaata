@@ -67,12 +67,21 @@
                 <b data-no-i18n="1">${tx.type === 'credit' ? '+' : '−'}${VK.money(tx.amount)}</b>
                 <small data-no-i18n="1">${VK.esc(tx.note || '')}</small>
               </div>
-              <button class="undo-btn" type="button" data-undo="${tx.id}">Undo</button>
+              <div class="txn-actions">
+                <button class="edit-btn" type="button" data-edit="${tx.id}">Edit</button>
+                <button class="undo-btn" type="button" data-undo="${tx.id}">Undo</button>
+              </div>
             </div>`;
           })
           .join('')
       : '<div class="empty">Your transactions will appear here.</div>';
 
+    el.querySelectorAll('[data-edit]').forEach((b) => {
+      b.onclick = (e) => {
+        e.stopPropagation();
+        VK.editTransaction(b.dataset.edit);
+      };
+    });
     el.querySelectorAll('[data-undo]').forEach((b) => {
       b.onclick = (e) => {
         e.stopPropagation();

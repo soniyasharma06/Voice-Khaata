@@ -383,6 +383,24 @@
   color: #195e3a;
 }
 
+.txn-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.edit-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: #173f29;
+  border: 1.5px solid #b5ccb8;
+  background: #eef5ef;
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+
 .undo-btn {
   font-size: 13px;
   font-weight: 700;

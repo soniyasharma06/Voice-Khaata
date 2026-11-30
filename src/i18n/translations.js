@@ -143,7 +143,17 @@
       'Tap to send': 'भेजने के लिए दबाएँ',
       'Voice message': 'आवाज़ संदेश',
       'AI key invalid — using offline mode.': 'AI कुंजी गलत है — ऑफ़लाइन मोड का उपयोग हो रहा है।',
-      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API कुंजी सेट नहीं है — ऑफ़लाइन मोड चालू है। AI चैट के लिए नीचे कुंजी डालें।'
+      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API कुंजी सेट नहीं है — ऑफ़लाइन मोड चालू है। AI चैट के लिए नीचे कुंजी डालें।',
+      'Edit': 'बदलें',
+      'EDIT HISAAB': 'हिसाब बदलें',
+      'Edit transaction': 'लेन-देन बदलें',
+      'Update customer, type, or amount for this entry.': 'इस लेन-देन का ग्राहक, प्रकार या रकम बदलें।',
+      'Customer': 'ग्राहक',
+      'Transaction type': 'लेन-देन का प्रकार',
+      'Udhaar (Credit)': 'उधार (Credit)',
+      'Payment (Received)': 'पेमेंट मिली (Payment)',
+      'Save changes': 'बदलाव सेव करें',
+      'Transaction updated.': 'लेन-देन अपडेट हो गया।'
     },
     hinglish: {
       'Last khata': 'Aakhri hisaab',
@@ -288,7 +298,17 @@
       'Tap to send': 'Bhejne ke liye dabayein',
       'Voice message': 'Awaaz sandesh',
       'AI key invalid — using offline mode.': 'AI key galat hai — offline mode chal raha hai.',
-      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API key set nahi hai — offline mode chalu hai. AI chat ke liye neeche key daalein.'
+      'API key not set — offline mode is active. Add a key below to enable AI chat.': 'API key set nahi hai — offline mode chalu hai. AI chat ke liye neeche key daalein.',
+      'Edit': 'Badlein',
+      'EDIT HISAAB': 'HISAAB BADLEIN',
+      'Edit transaction': 'Len-den badlein',
+      'Update customer, type, or amount for this entry.': 'Is len-den ka grahak, prakar ya rakam badlein.',
+      'Customer': 'Grahak',
+      'Transaction type': 'Len-den ka prakar',
+      'Udhaar (Credit)': 'Udhaar (Credit)',
+      'Payment (Received)': 'Payment mili (Payment)',
+      'Save changes': 'Badlaav save karein',
+      'Transaction updated.': 'Len-den update ho gaya.'
     }
   };
 
